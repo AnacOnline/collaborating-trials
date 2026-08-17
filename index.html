@@ -3,99 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="freeCodeCamp Community Survey Form to help improve the platform.">
+    <title>freeCodeCamp Survey Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>Survey</title>
 </head>
 <body>
-    
-    <div class="global-container">
-        
-    <div id="main"><h1 id="title">freeCodeCamp Survey Form</h1>
-        <!-- <img src="images/img1.jpg" alt=""> -->
-        <p id="description">Thank you for taking the time to help us 
-        improve the platform</p> </div>
-    <div id="survey-form">
-        <form action="#" >
+    <div class="page-container">
+        <header class="header">
+            <h1 id="title">freeCodeCamp Survey Form</h1>
+            <p id="description">Thank you for taking the time to help us improve the platform</p>
+        </header>
 
-            <label for="name">Name</label><br>
-            <input type="text" name="name" placeholder="Enter your name" id="name-label" required><br><br>
-            <label for="email">Email</label><br>
-            <input type="email" name="email" id="email-label"  placeholder="Enter your Email" required><br><br>
-            <label for="age">Age (<span>optional</span>)</label><br>
-            <input type="number"  min="16" max="90" id="name-label" required><br><br>
+        <main class="form-wrapper">
+            <form id="survey-form" action="#" method="POST">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label id="name-label" for="name">Name</label>
+                    <input 
+                        type="text" 
+                        name="name" 
+                        id="name" 
+                        class="form-control" 
+                        placeholder="Enter your name" 
+                        required
+                    >
+                </div>
 
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label id="email-label" for="email">Email</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email" 
+                        class="form-control" 
+                        placeholder="Enter your Email" 
+                        required
+                    >
+                </div>
 
-            <span id="dropdown">
-                
-                <label for="current role" id="role">Which option best describes your current role?</label><br>
-                <select name="Current role" id="role">
-                    <option value="none">Select current role</option>
-                    <option value="student">Student</option>
-                    <option value="Graduate">Graduate</option>
-                    <option value="part-time">Part-time job</option>
-                    <option value="Full-time">Full-time job</option>
-                    <option value="No occupation">Prefer not to say</option>
-                    <option value="other">Other</option>
-                </select></span><br><br><br>
-            
-            <span id="radio">
-                <label for="radio">Would you recommend freeCodeCamp to a friend?</label><br>
-                <input type="radio" value="Yes ">
-                <label for="yes">Yes definetly.</label><br>
-                <input type="radio" value="Maybe">
-                <label for="Maybe">Maybe.</label><br>
-                <input type="radio" value="Not sure">
-                <label for="Not sure">Not sure.</label><br>
-            </span><br>
+                <!-- Age Field -->
+                <div class="form-group">
+                    <label id="number-label" for="number">Age <span class="label-optional">(optional)</span></label>
+                    <input 
+                        type="number" 
+                        name="age" 
+                        id="number" 
+                        class="form-control" 
+                        min="10" 
+                        max="99" 
+                        placeholder="Age"
+                    >
+                </div>
 
-            <label for="current role" id="role">What is your favorite feature of freeCodeCamp? </label><br>
-                <select name="Current role" id="role">
-                    <option value="none">Select an option</option>
-                    <option value="student">Challenge</option>
-                    <option value="Graduate">Projects</option>
-                    <option value="part-time">Community</option>
-                    <option value="Full-time">Open source</option>
-                </select></span><br><br><br>
+                <!-- Role Dropdown -->
+                <div class="form-group">
+                    <label for="dropdown">Which option best describes your current role?</label>
+                    <select name="role" id="dropdown" class="form-control" required>
+                        <option disabled selected value="">Select current role</option>
+                        <option value="student">Student</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="full-time-job">Full-time Job</option>
+                        <option value="part-time-job">Part-time Job</option>
+                        <option value="full-time-learner">Full-time Learner</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
 
+                <!-- Recommendation Radio Group -->
+                <div class="form-group">
+                    <fieldset class="fieldset-group">
+                        <legend class="group-legend">Would you recommend freeCodeCamp to a friend?</legend>
+                        <div class="option-item">
+                            <input type="radio" id="rec-definitely" name="recommend" value="definitely" checked>
+                            <label for="rec-definitely">Definitely</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="rec-maybe" name="recommend" value="maybe">
+                            <label for="rec-maybe">Maybe</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="rec-not-sure" name="recommend" value="not-sure">
+                            <label for="rec-not-sure">Not sure</label>
+                        </div>
+                    </fieldset>
+                </div>
 
-            <span id="check" for="checkbox">
-                <label for="jobs">What would you like to see improved? (Check all that apply) </label><br>
-                <input type="checkbox" name="checkbox" id="check1">
-                <label for="fe">Front-end Projects</label><br>
-                <input type="checkbox" name="checkbox" id="check2">
-                <label for="fe">Back-end Projects</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Data Visualization</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Challenges</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Open Source Community</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Gitter help rooms</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Videos</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">City Meetups</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Wiki</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Forum</label><br>
-                <input type="checkbox" name="checkbox" id="check3">
-                <label for="fe">Additional Courses</label>
-            </span><br><br>
+                <!-- Favorite Feature Dropdown -->
+                <div class="form-group">
+                    <label for="favorite-feature">What is your favorite feature of freeCodeCamp?</label>
+                    <select name="favorite-feature" id="favorite-feature" class="form-control">
+                        <option disabled selected value="">Select an option</option>
+                        <option value="challenges">Challenges</option>
+                        <option value="projects">Projects</option>
+                        <option value="community">Community</option>
+                        <option value="open-source">Open Source</option>
+                    </select>
+                </div>
 
-            <span id ="comments">
-                <p>Any comments or suggestions?</p>
-                <textarea name="" id="" cols="50" rows="4"></textarea>
-            </span><br><br>
-            <div class="btn">
-            <span >
-                <button type="submit" id="button">Submit!</button>
-            </span></form></div>
+                <!-- Improvement Checkboxes -->
+                <div class="form-group">
+                    <fieldset class="fieldset-group">
+                        <legend class="group-legend">What would you like to see improved? <span class="label-optional">(Check all that apply)</span></legend>
+                        <div class="checkbox-grid">
+                            <div class="option-item">
+                                <input type="checkbox" id="fe-projects" name="improvements" value="front-end-projects">
+                                <label for="fe-projects">Front-end Projects</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="be-projects" name="improvements" value="back-end-projects">
+                                <label for="be-projects">Back-end Projects</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="data-vis" name="improvements" value="data-visualization">
+                                <label for="data-vis">Data Visualization</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="challenges" name="improvements" value="challenges">
+                                <label for="challenges">Challenges</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="open-source" name="improvements" value="open-source-community">
+                                <label for="open-source">Open Source Community</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="gitter-rooms" name="improvements" value="gitter-help-rooms">
+                                <label for="gitter-rooms">Gitter help rooms</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="videos" name="improvements" value="videos">
+                                <label for="videos">Videos</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="city-meetups" name="improvements" value="city-meetups">
+                                <label for="city-meetups">City Meetups</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="wiki" name="improvements" value="wiki">
+                                <label for="wiki">Wiki</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="forum" name="improvements" value="forum">
+                                <label for="forum">Forum</label>
+                            </div>
+                            <div class="option-item">
+                                <input type="checkbox" id="additional-courses" name="improvements" value="additional-courses">
+                                <label for="additional-courses">Additional Courses</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
 
-        </form>
+                <!-- Comments Textarea -->
+                <div class="form-group">
+                    <label for="comments">Any comments or suggestions?</label>
+                    <textarea 
+                        name="comments" 
+                        id="comments" 
+                        class="form-control textarea" 
+                        rows="4" 
+                        placeholder="Enter your comment here..."
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group submit-group">
+                    <button type="submit" id="submit" class="submit-button">Submit</button>
+                </div>
+            </form>
+        </main>
     </div>
-</div>
-
 </body>
 </html>
